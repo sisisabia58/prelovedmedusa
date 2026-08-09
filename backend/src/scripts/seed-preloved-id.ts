@@ -373,7 +373,7 @@ export default async function seedPrelovedIndonesiaData({ container }: ExecArgs)
           },
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-white-front.png",
+              url: "https://images.unsplash.com/photo-1515488042361-ee00e016ddd6?w=800&auto=format",
             },
           ],
           options: [{ title: "Ukuran", values: ["6-12 Bulan"] }],
@@ -402,7 +402,7 @@ export default async function seedPrelovedIndonesiaData({ container }: ExecArgs)
           },
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
+              url: "https://images.unsplash.com/photo-1558060373-4de7bf1c8d00?w=800&auto=format",
             },
           ],
           options: [{ title: "Default", values: ["Default"] }],
@@ -431,7 +431,7 @@ export default async function seedPrelovedIndonesiaData({ container }: ExecArgs)
           },
           images: [
             {
-              url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
+              url: "https://images.unsplash.com/photo-1512820790801-80ca61d7e2c9?w=800&auto=format",
             },
           ],
           options: [{ title: "Default", values: ["Default"] }],

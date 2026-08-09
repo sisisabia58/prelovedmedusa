@@ -32,7 +32,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
             }
           )}
         >
-          Review
+          Tinjau pesanan
         </Heading>
       </div>
       {isOpen && previousStepsCompleted && (

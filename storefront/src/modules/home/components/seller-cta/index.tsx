@@ -15,7 +15,7 @@ export default function SellerCta() {
           </Text>
         </div>
         <LocalizedClientLink
-          href="/store"
+          href="/seller/register"
           className="inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-black px-8 text-white font-medium transition-colors hover:bg-gray-800"
         >
           Mulai Jual
