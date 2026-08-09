@@ -3,8 +3,9 @@
 import { loadStripe } from "@stripe/stripe-js"
 import React from "react"
 import StripeWrapper from "./stripe-wrapper"
+import MidtransWrapper from "./midtrans-wrapper"
 import { HttpTypes } from "@medusajs/types"
-import { isStripeLike } from "@lib/constants"
+import { isMidtrans, isStripeLike } from "@lib/constants"
 
 type PaymentWrapperProps = {
   cart: HttpTypes.StoreCart
@@ -22,6 +23,10 @@ const stripePromise = stripeKey
       medusaAccountId ? { stripeAccount: medusaAccountId } : undefined
     )
   : null
+
+const midtransClientKey = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY
+const midtransIsProduction =
+  process.env.NEXT_PUBLIC_MIDTRANS_IS_PRODUCTION === "true"
 
 const PaymentWrapper: React.FC<PaymentWrapperProps> = ({ cart, children }) => {
   const paymentSession = cart.payment_collection?.payment_sessions?.find(
@@ -41,6 +46,21 @@ const PaymentWrapper: React.FC<PaymentWrapperProps> = ({ cart, children }) => {
       >
         {children}
       </StripeWrapper>
+    )
+  }
+
+  if (
+    isMidtrans(paymentSession?.provider_id) &&
+    paymentSession &&
+    midtransClientKey
+  ) {
+    return (
+      <MidtransWrapper
+        clientKey={midtransClientKey}
+        isProduction={midtransIsProduction}
+      >
+        {children}
+      </MidtransWrapper>
     )
   }
 
