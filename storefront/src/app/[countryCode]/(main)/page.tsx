@@ -1,41 +1,41 @@
 import { Metadata } from "next"
 
-import FeaturedProducts from "@modules/home/components/featured-products"
+import CategoryGrid from "@modules/home/components/category-grid"
 import Hero from "@modules/home/components/hero"
-import { listCollections } from "@lib/data/collections"
+import LatestProducts from "@modules/home/components/latest-products"
+import SellerCta from "@modules/home/components/seller-cta"
+import ValueProps from "@modules/home/components/value-props"
+import { listCategories } from "@lib/data/categories"
 import { getRegion } from "@lib/data/regions"
 
 export const metadata: Metadata = {
-  title: "Medusa Next.js Starter Template",
+  title: "Preloved — Marketplace Barang Anak Preloved",
   description:
-    "A performant frontend ecommerce starter template with Next.js 15 and Medusa.",
+    "Beli dan jual pakaian, mainan, dan perlengkapan bayi preloved berkualitas di Indonesia.",
 }
 
 export default async function Home(props: {
   params: Promise<{ countryCode: string }>
 }) {
   const params = await props.params
-
   const { countryCode } = params
 
-  const region = await getRegion(countryCode)
+  const [region, categories] = await Promise.all([
+    getRegion(countryCode),
+    listCategories(),
+  ])
 
-  const { collections } = await listCollections({
-    fields: "id, handle, title",
-  })
-
-  if (!collections || !region) {
+  if (!region) {
     return null
   }
 
   return (
     <>
       <Hero />
-      <div className="py-12">
-        <ul className="flex flex-col gap-x-6">
-          <FeaturedProducts collections={collections} region={region} />
-        </ul>
-      </div>
+      {categories && <CategoryGrid categories={categories} />}
+      <LatestProducts countryCode={countryCode} region={region} />
+      <ValueProps />
+      <SellerCta />
     </>
   )
 }

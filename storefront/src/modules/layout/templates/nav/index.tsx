@@ -40,9 +40,9 @@ export default async function Nav() {
               <LocalizedClientLink
                 className="hover:text-ui-fg-base"
                 href="/store"
-                data-testid="nav-store-link"
+                data-testid="nav-shop-link"
               >
-                Shop
+                Toko
               </LocalizedClientLink>
               <LocalizedClientLink
                 className="hover:text-ui-fg-base"
@@ -56,7 +56,7 @@ export default async function Nav() {
                 href="/account"
                 data-testid="nav-account-link"
               >
-                Account
+                Akun
               </LocalizedClientLink>
             </div>
             <Suspense
