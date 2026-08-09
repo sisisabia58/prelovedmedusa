@@ -67,7 +67,7 @@ async function seedSellersAndProductLinks(container: ExecArgs["container"]) {
     fields: ["id", "handle"],
   })
 
-  const sellerByHandle = new Map(
+  const sellerByHandle = new Map<string, { id: string; handle: string }>(
     existingSellers.map((seller) => [seller.handle, seller])
   )
 
