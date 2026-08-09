@@ -12,6 +12,7 @@
     "build": "next build",
     "start": "next start -p 8000",
     "lint": "next lint",
+    "verify:backend": "node --test scripts/verify-backend-connection.test.mjs",
     "analyze": "ANALYZE=true next build"
   },
   "dependencies": {
