@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 
+import { ConditionFilter } from "@lib/util/condition"
 import { OptionValueIds } from "@lib/util/product-option-filters"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 import RefinementList from "@modules/store/components/refinement-list"
@@ -12,11 +13,13 @@ const StoreTemplate = ({
   page,
   countryCode,
   optionValueIds,
+  conditions,
 }: {
   sortBy?: SortOptions
   page?: string
   countryCode: string
   optionValueIds?: OptionValueIds
+  conditions?: ConditionFilter
 }) => {
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
@@ -37,6 +40,7 @@ const StoreTemplate = ({
             page={pageNumber}
             countryCode={countryCode}
             optionValueIds={optionValueIds}
+            conditions={conditions}
           />
         </Suspense>
       </div>
