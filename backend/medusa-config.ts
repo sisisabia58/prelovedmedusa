@@ -46,6 +46,22 @@ const paymentModule = {
   },
 }
 
+const fulfillmentModule = {
+  resolve: "@medusajs/medusa/fulfillment",
+  options: {
+    providers: [
+      {
+        resolve: "./src/modules/biteship",
+        id: "biteship",
+        options: {
+          apiKey: process.env.BITESHIP_API_KEY!,
+          originPostalCode: process.env.BITESHIP_ORIGIN_POSTAL_CODE || "12110",
+        },
+      },
+    ],
+  },
+}
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
@@ -58,5 +74,5 @@ module.exports = defineConfig({
       cookieSecret: process.env.COOKIE_SECRET || 'supersecret',
     },
   },
-  modules: [...redisModules, paymentModule],
+  modules: [...redisModules, paymentModule, fulfillmentModule],
 })
