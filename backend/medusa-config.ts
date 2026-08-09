@@ -22,7 +22,9 @@ const redisModules = REDIS_URL
       {
         key: Modules.WORKFLOW_ENGINE,
         resolve: '@medusajs/workflow-engine-redis',
-        options: { redisUrl: REDIS_URL },
+        options: {
+          redis: { redisUrl: REDIS_URL },
+        },
       },
     ]
   : []
@@ -30,6 +32,7 @@ const redisModules = REDIS_URL
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
+    redisUrl: REDIS_URL,
     http: {
       storeCors: process.env.STORE_CORS!,
       adminCors: process.env.ADMIN_CORS!,
