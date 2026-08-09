@@ -27,6 +27,8 @@ import { ApiKey } from "../../.medusa/types/query-entry-points"
 import {
   createApiKeysWorkflow,
 } from "@medusajs/medusa/core-flows"
+import { SELLER_MODULE } from "../modules/seller"
+import SellerModuleService from "../modules/seller/service"
 
 export const INDONESIA_REGION = {
   name: "Indonesia",
@@ -41,6 +43,69 @@ export const PRELOVED_CATEGORIES = [
   "Perlengkapan Bayi",
   "Sepatu & Aksesoris",
 ]
+
+const PRELOVED_SELLERS = [
+  { name: "Mama Rina", handle: "mama-rina" },
+  { name: "Preloved Kids ID", handle: "preloved-kids-id" },
+]
+
+const PRODUCT_SELLER_HANDLES: Record<string, string> = {
+  "romper-bayi-6-12": "mama-rina",
+  "mainan-blok-kayu": "preloved-kids-id",
+  "buku-cerita-anak": "mama-rina",
+}
+
+async function seedSellersAndProductLinks(container: ExecArgs["container"]) {
+  const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
+  const link = container.resolve(ContainerRegistrationKeys.LINK)
+  const query = container.resolve(ContainerRegistrationKeys.QUERY)
+  const sellerModuleService: SellerModuleService =
+    container.resolve(SELLER_MODULE)
+
+  const { data: existingSellers } = await query.graph({
+    entity: "seller",
+    fields: ["id", "handle"],
+  })
+
+  const sellerByHandle = new Map(
+    existingSellers.map((seller) => [seller.handle, seller])
+  )
+
+  for (const sellerData of PRELOVED_SELLERS) {
+    if (!sellerByHandle.has(sellerData.handle)) {
+      const created = await sellerModuleService.createSellers([
+        { ...sellerData, is_active: true },
+      ])
+      sellerByHandle.set(sellerData.handle, created[0])
+    }
+  }
+
+  const { data: products } = await query.graph({
+    entity: "product",
+    fields: ["id", "handle"],
+    filters: { handle: Object.keys(PRODUCT_SELLER_HANDLES) },
+  })
+
+  for (const product of products) {
+    const sellerHandle = PRODUCT_SELLER_HANDLES[product.handle!]
+    const seller = sellerByHandle.get(sellerHandle)
+
+    if (!seller?.id || !product.id) {
+      continue
+    }
+
+    try {
+      await link.create({
+        [SELLER_MODULE]: { seller_id: seller.id },
+        [Modules.PRODUCT]: { product_id: product.id },
+      })
+    } catch {
+      // Link may already exist on re-run
+    }
+  }
+
+  logger.info("Finished seeding sellers and product links.")
+}
 
 const updateStoreCurrencies = createWorkflow(
   "update-store-currencies-idr",
@@ -80,7 +145,8 @@ export default async function seedPrelovedIndonesiaData({ container }: ExecArgs)
   })
 
   if (existingRegions.length > 0) {
-    logger.info("Indonesia region already exists — skipping preloved seed.")
+    logger.info("Indonesia region already exists — skipping catalog seed.")
+    await seedSellersAndProductLinks(container)
     return
   }
 
@@ -367,4 +433,5 @@ export default async function seedPrelovedIndonesiaData({ container }: ExecArgs)
   }
 
   logger.info("Finished seeding preloved Indonesia data.")
+  await seedSellersAndProductLinks(container)
 }
