@@ -121,7 +121,7 @@ export default async function Footer() {
                 <li>
                   <LocalizedClientLink
                     className="hover:text-ui-fg-base"
-                    href="/store"
+                    href="/seller/register"
                   >
                     Jual Barang
                   </LocalizedClientLink>
