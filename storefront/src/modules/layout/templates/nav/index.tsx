@@ -39,10 +39,17 @@ export default async function Nav() {
             <div className="hidden small:flex items-center gap-x-6 h-full">
               <LocalizedClientLink
                 className="hover:text-ui-fg-base"
+                href="/store"
+                data-testid="nav-shop-link"
+              >
+                Toko
+              </LocalizedClientLink>
+              <LocalizedClientLink
+                className="hover:text-ui-fg-base"
                 href="/account"
                 data-testid="nav-account-link"
               >
-                Account
+                Akun
               </LocalizedClientLink>
             </div>
             <Suspense
