@@ -1,0 +1,32 @@
+import {
+  AuthenticatedMedusaRequest,
+  MedusaResponse,
+} from "@medusajs/framework/http"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+
+export const GET = async (
+  req: AuthenticatedMedusaRequest,
+  res: MedusaResponse
+) => {
+  const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+
+  const {
+    data: [sellerAdmin],
+  } = await query.graph({
+    entity: "seller_admin",
+    fields: ["id", "email", "first_name", "last_name", "seller.*"],
+    filters: {
+      id: req.auth_context.actor_id,
+    },
+  })
+
+  res.json({
+    seller: sellerAdmin.seller,
+    admin: {
+      id: sellerAdmin.id,
+      email: sellerAdmin.email,
+      first_name: sellerAdmin.first_name,
+      last_name: sellerAdmin.last_name,
+    },
+  })
+}
