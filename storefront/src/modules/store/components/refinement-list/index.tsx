@@ -7,6 +7,12 @@ import {
   OPTION_VALUE_QUERY_KEY,
   parseOptionValueIds,
 } from "@lib/util/product-option-filters"
+import {
+  CONDITION_QUERY_KEY,
+  ConditionFilter,
+  parseConditionFilters,
+} from "@lib/util/condition"
+import ConditionFilterList from "./condition-filter"
 import OptionsPicker from "./options-picker"
 import SortProducts, { SortOptions } from "./sort-products"
 
@@ -55,11 +61,24 @@ const RefinementList = ({
     [searchParams]
   )
 
+  const selectedConditions = useMemo(
+    () => parseConditionFilters(searchParams),
+    [searchParams]
+  )
+
   const setOptionValueIds = (valueIds: string[]) =>
     updateQueryParams((params) => {
       params.delete(OPTION_VALUE_QUERY_KEY)
       valueIds.forEach((valueId) =>
         params.append(OPTION_VALUE_QUERY_KEY, valueId)
+      )
+    })
+
+  const setConditions = (conditions: ConditionFilter) =>
+    updateQueryParams((params) => {
+      params.delete(CONDITION_QUERY_KEY)
+      conditions.forEach((condition) =>
+        params.append(CONDITION_QUERY_KEY, condition)
       )
     })
 
@@ -76,6 +95,10 @@ const RefinementList = ({
           setOptionValueIds={setOptionValueIds}
         />
       )}
+      <ConditionFilterList
+        selectedConditions={selectedConditions}
+        setConditions={setConditions}
+      />
     </div>
   )
 }

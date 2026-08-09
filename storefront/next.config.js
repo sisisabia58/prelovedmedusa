@@ -24,6 +24,9 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  ...(process.env.NEXT_PUBLIC_SENTRY_DSN
+    ? { transpilePackages: ["@sentry/nextjs"] }
+    : {}),
   images: {
     unoptimized: true,
     remotePatterns: [

@@ -16,6 +16,7 @@
   "scripts": {
     "build": "medusa build",
     "seed": "medusa exec ./src/scripts/seed.ts",
+    "seed:preloved-id": "medusa exec ./src/scripts/seed-preloved-id.ts",
     "start": "medusa start",
     "dev": "medusa develop",
     "test:integration:http": "TEST_TYPE=integration:http NODE_OPTIONS=--experimental-vm-modules jest --silent=false --runInBand --forceExit",
@@ -29,7 +30,9 @@
     "@medusajs/event-bus-redis": "2.18.0",
     "@medusajs/framework": "2.18.0",
     "@medusajs/medusa": "2.18.0",
-    "@medusajs/workflow-engine-redis": "2.18.0"
+    "@medusajs/workflow-engine-redis": "2.18.0",
+    "@sentry/node": "^10.69.0",
+    "midtrans-client": "^1.4.3"
   },
   "devDependencies": {
     "@medusajs/test-utils": "2.18.0",
