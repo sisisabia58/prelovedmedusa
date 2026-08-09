@@ -163,7 +163,7 @@ export class MidtransPaymentProvider extends AbstractPaymentProvider<MidtransOpt
 
     if (status === "settlement") {
       return {
-        action: PaymentActions.CAPTURED,
+        action: PaymentActions.SUCCESSFUL,
         data: {
           session_id: sessionId,
           amount: grossAmount,
