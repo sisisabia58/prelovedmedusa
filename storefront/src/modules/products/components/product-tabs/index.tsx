@@ -6,6 +6,7 @@ import Refresh from "@modules/common/icons/refresh"
 
 import Accordion from "./accordion"
 import { HttpTypes } from "@medusajs/types"
+import { getConditionLabel } from "@lib/util/condition"
 
 type ProductTabsProps = {
   product: HttpTypes.StoreProduct
@@ -42,10 +43,31 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
 }
 
 const ProductInfoTab = ({ product }: ProductTabsProps) => {
+  const condition =
+    typeof product.metadata?.condition === "string"
+      ? getConditionLabel(product.metadata.condition)
+      : null
+  const ageRange =
+    typeof product.metadata?.age_range === "string"
+      ? product.metadata.age_range
+      : null
+
   return (
     <div className="text-small-regular py-8">
       <div className="grid grid-cols-2 gap-x-8">
         <div className="flex flex-col gap-y-4">
+          {condition && (
+            <div>
+              <span className="font-semibold">Kondisi</span>
+              <p>{condition}</p>
+            </div>
+          )}
+          {ageRange && (
+            <div>
+              <span className="font-semibold">Usia anak</span>
+              <p>{ageRange}</p>
+            </div>
+          )}
           <div>
             <span className="font-semibold">Material</span>
             <p>{product.material ? product.material : "-"}</p>

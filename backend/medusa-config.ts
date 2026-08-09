@@ -62,6 +62,35 @@ const fulfillmentModule = {
   },
 }
 
+const fileModule = {
+  resolve: "@medusajs/medusa/file",
+  options: {
+    providers: process.env.R2_BUCKET
+      ? [
+          {
+            resolve: "@medusajs/medusa/file-s3",
+            id: "s3",
+            options: {
+              file_url: process.env.R2_PUBLIC_URL,
+              access_key_id: process.env.R2_ACCESS_KEY_ID,
+              secret_access_key: process.env.R2_SECRET_ACCESS_KEY,
+              region: "auto",
+              bucket: process.env.R2_BUCKET,
+              endpoint: process.env.R2_ENDPOINT,
+              // R2 does not support S3 ACL headers; public access is via custom domain
+              acl: false,
+            },
+          },
+        ]
+      : [
+          {
+            resolve: "@medusajs/medusa/file-local",
+            id: "local",
+          },
+        ],
+  },
+}
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
@@ -77,6 +106,7 @@ module.exports = defineConfig({
   modules: [
     ...redisModules,
     { resolve: "./src/modules/seller" },
+    fileModule,
     paymentModule,
     fulfillmentModule,
   ],

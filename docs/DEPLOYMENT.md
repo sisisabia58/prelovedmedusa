@@ -43,6 +43,13 @@ Backend also auto-deploys on push to `main` when Railway GitHub integration is e
 | `RESEND_API_KEY` | Resend API key for order emails |
 | `RESEND_FROM_EMAIL` | Sender address (must be verified in Resend) |
 | `SENTRY_DSN` | Sentry DSN for backend error monitoring |
+| `R2_BUCKET` | Cloudflare R2 bucket name (enables R2 file storage when set) |
+| `R2_ENDPOINT` | R2 S3 API endpoint (`https://<account-id>.r2.cloudflarestorage.com`) |
+| `R2_ACCESS_KEY_ID` | R2 API token access key ID |
+| `R2_SECRET_ACCESS_KEY` | R2 API token secret access key |
+| `R2_PUBLIC_URL` | Public URL for uploaded files (custom domain or `*.r2.dev` URL) |
+
+Without `R2_BUCKET`, seller uploads use local file storage (fine for dev; not suitable for Railway production).
 
 ### medusa-storefront
 
