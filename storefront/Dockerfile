@@ -3,9 +3,8 @@
 FROM node:22-slim AS base
 
 WORKDIR /app
-ENV NODE_ENV=production
 
-# Install dependencies
+# Install dependencies (include devDependencies for the Next.js build)
 COPY package.json package-lock.json ./
 RUN npm ci
 
@@ -22,6 +21,8 @@ ENV NEXT_PUBLIC_BASE_URL=$NEXT_PUBLIC_BASE_URL
 
 COPY . .
 RUN npm run build
+
+ENV NODE_ENV=production
 
 EXPOSE 8000
 
