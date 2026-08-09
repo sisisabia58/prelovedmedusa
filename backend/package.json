@@ -30,7 +30,8 @@
     "@medusajs/event-bus-redis": "2.18.0",
     "@medusajs/framework": "2.18.0",
     "@medusajs/medusa": "2.18.0",
-    "@medusajs/workflow-engine-redis": "2.18.0"
+    "@medusajs/workflow-engine-redis": "2.18.0",
+    "midtrans-client": "^1.4.3"
   },
   "devDependencies": {
     "@medusajs/test-utils": "2.18.0",

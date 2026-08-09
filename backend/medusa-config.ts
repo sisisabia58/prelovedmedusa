@@ -29,6 +29,23 @@ const redisModules = REDIS_URL
     ]
   : []
 
+const paymentModule = {
+  resolve: "@medusajs/medusa/payment",
+  options: {
+    providers: [
+      {
+        resolve: "./src/modules/midtrans",
+        id: "midtrans",
+        options: {
+          serverKey: process.env.MIDTRANS_SERVER_KEY!,
+          clientKey: process.env.MIDTRANS_CLIENT_KEY!,
+          isProduction: process.env.MIDTRANS_IS_PRODUCTION === "true",
+        },
+      },
+    ],
+  },
+}
+
 module.exports = defineConfig({
   projectConfig: {
     databaseUrl: process.env.DATABASE_URL,
@@ -41,5 +58,5 @@ module.exports = defineConfig({
       cookieSecret: process.env.COOKIE_SECRET || 'supersecret',
     },
   },
-  modules: [...redisModules],
+  modules: [...redisModules, paymentModule],
 })
