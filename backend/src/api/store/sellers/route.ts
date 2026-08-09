@@ -1,13 +1,13 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { SELLER_MODULE } from "../../../modules/seller"
-import SellerModuleService from "../../../modules/seller/service"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
-  const sellerModuleService: SellerModuleService =
-    req.scope.resolve(SELLER_MODULE)
+  const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
 
-  const sellers = await sellerModuleService.listSellers({
-    is_active: true,
+  const { data: sellers } = await query.graph({
+    entity: "seller",
+    fields: ["*", "products.id"],
+    filters: { is_active: true },
   })
 
   res.json({ sellers })

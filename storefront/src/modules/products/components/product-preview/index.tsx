@@ -3,6 +3,7 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ConditionBadge from "../condition-badge"
+import SellerLink from "../seller-link"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 
@@ -33,6 +34,15 @@ export default async function ProductPreview({
       ? product.metadata.condition
       : null
 
+  const seller =
+    typeof product.metadata?.seller_handle === "string" &&
+    typeof product.metadata?.seller_name === "string"
+      ? {
+          handle: product.metadata.seller_handle,
+          name: product.metadata.seller_name,
+        }
+      : null
+
   return (
     <LocalizedClientLink href={`/products/${product.handle}`} className="group">
       <div data-testid="product-wrapper">
@@ -48,6 +58,7 @@ export default async function ProductPreview({
               {product.title}
             </Text>
             {condition && <ConditionBadge condition={condition} />}
+            {seller && <SellerLink seller={seller} />}
           </div>
           <div className="flex items-center gap-x-2">
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}

@@ -55,6 +55,20 @@ const PRODUCT_SELLER_HANDLES: Record<string, string> = {
   "buku-cerita-anak": "mama-rina",
 }
 
+const getSellerMetadata = (productHandle: string) => {
+  const sellerHandle = PRODUCT_SELLER_HANDLES[productHandle]
+  const seller = PRELOVED_SELLERS.find((entry) => entry.handle === sellerHandle)
+
+  if (!seller) {
+    return {}
+  }
+
+  return {
+    seller_handle: seller.handle,
+    seller_name: seller.name,
+  }
+}
+
 async function seedSellersAndProductLinks(container: ExecArgs["container"]) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const link = container.resolve(ContainerRegistrationKeys.LINK)
@@ -80,9 +94,11 @@ async function seedSellersAndProductLinks(container: ExecArgs["container"]) {
     }
   }
 
+  const productModuleService = container.resolve(Modules.PRODUCT)
+
   const { data: products } = await query.graph({
     entity: "product",
-    fields: ["id", "handle"],
+    fields: ["id", "handle", "metadata"],
     filters: { handle: Object.keys(PRODUCT_SELLER_HANDLES) },
   })
 
@@ -102,6 +118,14 @@ async function seedSellersAndProductLinks(container: ExecArgs["container"]) {
     } catch {
       // Link may already exist on re-run
     }
+
+    const sellerMetadata = getSellerMetadata(product.handle!)
+    await productModuleService.updateProducts(product.id, {
+      metadata: {
+        ...(product.metadata || {}),
+        ...sellerMetadata,
+      },
+    })
   }
 
   logger.info("Finished seeding sellers and product links.")
@@ -342,7 +366,11 @@ export default async function seedPrelovedIndonesiaData({ container }: ExecArgs)
           weight: 200,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
-          metadata: { condition: "good", age_range: "6-12m" },
+          metadata: {
+            condition: "good",
+            age_range: "6-12m",
+            ...getSellerMetadata("romper-bayi-6-12"),
+          },
           images: [
             {
               url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/tee-white-front.png",
@@ -367,7 +395,11 @@ export default async function seedPrelovedIndonesiaData({ container }: ExecArgs)
           weight: 500,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
-          metadata: { condition: "like_new", age_range: "2-4y" },
+          metadata: {
+            condition: "like_new",
+            age_range: "2-4y",
+            ...getSellerMetadata("mainan-blok-kayu"),
+          },
           images: [
             {
               url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
@@ -392,7 +424,11 @@ export default async function seedPrelovedIndonesiaData({ container }: ExecArgs)
           weight: 300,
           status: ProductStatus.PUBLISHED,
           shipping_profile_id: shippingProfile.id,
-          metadata: { condition: "good", age_range: "3-6y" },
+          metadata: {
+            condition: "good",
+            age_range: "3-6y",
+            ...getSellerMetadata("buku-cerita-anak"),
+          },
           images: [
             {
               url: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatpants-gray-front.png",
