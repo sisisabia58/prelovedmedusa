@@ -74,5 +74,10 @@ module.exports = defineConfig({
       cookieSecret: process.env.COOKIE_SECRET || 'supersecret',
     },
   },
-  modules: [...redisModules, paymentModule, fulfillmentModule],
+  modules: [
+    ...redisModules,
+    { resolve: "./src/modules/seller" },
+    paymentModule,
+    fulfillmentModule,
+  ],
 })
