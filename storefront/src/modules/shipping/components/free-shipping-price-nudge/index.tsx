@@ -10,6 +10,7 @@ import {
 } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Button, clx } from "@modules/common/components/ui"
+import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { StoreFreeShippingPrice } from "types/global"
 
@@ -141,6 +142,12 @@ function FreeShippingInline({
     remaining_percentage: number
   }
 }) {
+  const t = useTranslations("cart")
+  const remainingAmount = convertToLocale({
+    amount: price.target_remaining,
+    currency_code: cart.currency_code,
+  })
+
   return (
     <div className="bg-neutral-100 p-2 rounded-lg border">
       <div className="space-y-1.5">
@@ -148,12 +155,11 @@ function FreeShippingInline({
           <div>
             {price.target_reached ? (
               <div className="flex items-center gap-1.5">
-                {" "}
-                <CheckCircleSolid className="text-green-500 inline-block" />{" "}
-                Free Shipping unlocked!
+                <CheckCircleSolid className="text-green-500 inline-block" />
+                {t("freeShippingUnlocked")}
               </div>
             ) : (
-              `Unlock Free Shipping`
+              t("unlockFreeShipping")
             )}
           </div>
 
@@ -162,14 +168,7 @@ function FreeShippingInline({
               "opacity-0 invisible": price.target_reached,
             })}
           >
-            Only{" "}
-            <span className="text-neutral-950">
-              {convertToLocale({
-                amount: price.target_remaining,
-                currency_code: cart.currency_code,
-              })}
-            </span>{" "}
-            away
+            {t("onlyAway", { amount: remainingAmount })}
           </div>
         </div>
         <div className="flex justify-between gap-1">
@@ -197,6 +196,11 @@ function FreeShippingPopup({
   price: StoreFreeShippingPrice
 }) {
   const [isClosed, setIsClosed] = useState(false)
+  const t = useTranslations("cart")
+  const remainingAmount = convertToLocale({
+    amount: price.target_remaining,
+    currency_code: cart.currency_code,
+  })
 
   return (
     <div
@@ -225,11 +229,11 @@ function FreeShippingPopup({
               <div>
                 {price.target_reached ? (
                   <div className="flex items-center gap-1.5">
-                    <CheckCircleSolid className="text-green-500 inline-block" />{" "}
-                    Free Shipping unlocked!
+                    <CheckCircleSolid className="text-green-500 inline-block" />
+                    {t("freeShippingUnlocked")}
                   </div>
                 ) : (
-                  `Unlock Free Shipping`
+                  t("unlockFreeShipping")
                 )}
               </div>
 
@@ -238,14 +242,7 @@ function FreeShippingPopup({
                   "opacity-0 invisible": price.target_reached,
                 })}
               >
-                Only{" "}
-                <span className="text-white">
-                  {convertToLocale({
-                    amount: price.target_remaining,
-                    currency_code: cart.currency_code,
-                  })}
-                </span>{" "}
-                away
+                {t("onlyAway", { amount: remainingAmount })}
               </div>
             </div>
             <div className="flex justify-between gap-1">
@@ -268,14 +265,14 @@ function FreeShippingPopup({
             className="rounded-2xl bg-transparent shadow-none outline-none border-[1px] border-white text-[15px] py-2.5 px-4"
             href="/cart"
           >
-            View cart
+            {t("viewCart")}
           </LocalizedClientLink>
 
           <LocalizedClientLink
             className="flex-grow rounded-2xl bg-white text-neutral-950 shadow-none outline-none border-[1px] border-white text-[15px] py-2.5 px-4 text-center"
             href="/store"
           >
-            View products
+            {t("viewProducts")}
           </LocalizedClientLink>
         </div>
       </div>

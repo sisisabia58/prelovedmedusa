@@ -1,14 +1,17 @@
-import { listCategories } from "@lib/data/categories";
-import { listCollections } from "@lib/data/collections";
-import { Text, clx } from "@modules/common/components/ui";
-
-import LocalizedClientLink from "@modules/common/components/localized-client-link";
+import { listCategories } from "@lib/data/categories"
+import { listCollections } from "@lib/data/collections"
+import { Text, clx } from "@modules/common/components/ui"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { getTranslations } from "next-intl/server"
 
 export default async function Footer() {
+  const tFooter = await getTranslations("footer")
+  const tNav = await getTranslations("nav")
+
   const { collections } = await listCollections({
     fields: "*products",
-  });
-  const productCategories = await listCategories();
+  })
+  const productCategories = await listCategories()
 
   return (
     <footer className="border-t border-ui-border-base w-full">
@@ -19,14 +22,14 @@ export default async function Footer() {
               href="/"
               className="txt-compact-xlarge-plus text-ui-fg-subtle hover:text-ui-fg-base uppercase"
             >
-              Preloved
+              {tNav("brand")}
             </LocalizedClientLink>
           </div>
           <div className="text-small-regular gap-10 md:gap-x-16 grid grid-cols-2 sm:grid-cols-3">
             {productCategories && productCategories?.length > 0 && (
               <div className="flex flex-col gap-y-2">
                 <span className="txt-small-plus txt-ui-fg-base">
-                  Kategori
+                  {tFooter("categories")}
                 </span>
                 <ul
                   className="grid grid-cols-1 gap-2"
@@ -34,7 +37,7 @@ export default async function Footer() {
                 >
                   {productCategories?.slice(0, 6).map((c) => {
                     if (c.parent_category) {
-                      return;
+                      return
                     }
 
                     const children =
@@ -42,7 +45,7 @@ export default async function Footer() {
                         name: child.name,
                         handle: child.handle,
                         id: child.id,
-                      })) || null;
+                      })) || null
 
                     return (
                       <li
@@ -76,7 +79,7 @@ export default async function Footer() {
                           </ul>
                         )}
                       </li>
-                    );
+                    )
                   })}
                 </ul>
               </div>
@@ -84,7 +87,7 @@ export default async function Footer() {
             {collections && collections.length > 0 && (
               <div className="flex flex-col gap-y-2">
                 <span className="txt-small-plus txt-ui-fg-base">
-                  Collections
+                  {tFooter("collections")}
                 </span>
                 <ul
                   className={clx(
@@ -108,14 +111,16 @@ export default async function Footer() {
               </div>
             )}
             <div className="flex flex-col gap-y-2">
-              <span className="txt-small-plus txt-ui-fg-base">Preloved</span>
+              <span className="txt-small-plus txt-ui-fg-base">
+                {tNav("brand")}
+              </span>
               <ul className="grid grid-cols-1 gap-y-2 text-ui-fg-subtle txt-small">
                 <li>
                   <LocalizedClientLink
                     className="hover:text-ui-fg-base"
                     href="/store"
                   >
-                    Semua Produk
+                    {tFooter("allProducts")}
                   </LocalizedClientLink>
                 </li>
                 <li>
@@ -123,7 +128,7 @@ export default async function Footer() {
                     className="hover:text-ui-fg-base"
                     href="/seller/register"
                   >
-                    Jual Barang
+                    {tFooter("sellItems")}
                   </LocalizedClientLink>
                 </li>
                 <li>
@@ -131,7 +136,7 @@ export default async function Footer() {
                     className="hover:text-ui-fg-base"
                     href="/account"
                   >
-                    Akun Saya
+                    {tFooter("myAccount")}
                   </LocalizedClientLink>
                 </li>
               </ul>
@@ -140,10 +145,10 @@ export default async function Footer() {
         </div>
         <div className="flex w-full mb-16 justify-between text-ui-fg-muted">
           <Text className="txt-compact-small">
-            © {new Date().getFullYear()} Preloved. All rights reserved.
+            {tFooter("copyright", { year: new Date().getFullYear() })}
           </Text>
         </div>
       </div>
     </footer>
-  );
+  )
 }

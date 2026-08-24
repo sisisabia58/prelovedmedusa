@@ -1,6 +1,8 @@
 "use client"
 
 import clsx from "clsx"
+import { useTranslations } from "next-intl"
+
 import { Text } from "@modules/common/components/ui"
 import {
   CONDITION_OPTIONS,
@@ -16,6 +18,8 @@ export default function ConditionFilterList({
   selectedConditions,
   setConditions,
 }: ConditionFilterProps) {
+  const t = useTranslations("store")
+
   const toggleCondition = (value: string) => {
     if (selectedConditions.includes(value)) {
       setConditions(selectedConditions.filter((item) => item !== value))
@@ -27,7 +31,9 @@ export default function ConditionFilterList({
 
   return (
     <div className="flex flex-col gap-y-4">
-      <Text className="txt-compact-small-plus text-ui-fg-muted">Condition</Text>
+      <Text className="txt-compact-small-plus text-ui-fg-muted">
+        {t("condition")}
+      </Text>
       <div className="flex flex-wrap gap-2">
         {CONDITION_OPTIONS.map((option) => {
           const isSelected = selectedConditions.includes(option.value)
@@ -46,7 +52,7 @@ export default function ConditionFilterList({
               )}
               aria-pressed={isSelected}
             >
-              {option.label}
+              {t(`conditions.${option.value}`)}
             </button>
           )
         })}

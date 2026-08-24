@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -32,6 +33,7 @@ export default function ProductActions({
   product,
   disabled,
 }: ProductActionsProps) {
+  const t = useTranslations("product")
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -135,6 +137,12 @@ export default function ProductActions({
     setIsAdding(false)
   }
 
+  const addToCartLabel = !selectedVariant && !options
+    ? t("selectVariant")
+    : !inStock || !isValidVariant
+    ? t("outOfStock")
+    : t("addToCart")
+
   return (
     <>
       <div className="flex flex-col gap-y-2" ref={actionsRef}>
@@ -176,11 +184,7 @@ export default function ProductActions({
           isLoading={isAdding}
           data-testid="add-product-button"
         >
-          {!selectedVariant && !options
-            ? "Select variant"
-            : !inStock || !isValidVariant
-            ? "Out of stock"
-            : "Add to cart"}
+          {addToCartLabel}
         </Button>
         <MobileActions
           product={product}

@@ -3,10 +3,10 @@ export const CONDITION_QUERY_KEY = "condition"
 export type ConditionFilter = string[]
 
 export const CONDITION_OPTIONS = [
-  { value: "like_new", label: "Like New" },
-  { value: "good", label: "Good" },
-  { value: "fair", label: "Fair" },
-  { value: "new", label: "New" },
+  { value: "like_new" },
+  { value: "good" },
+  { value: "fair" },
+  { value: "new" },
 ] as const
 
 const CONDITION_LABELS: Record<string, string> = {

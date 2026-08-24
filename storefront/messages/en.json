@@ -1,0 +1,184 @@
+{
+  "common": {
+    "language": "Language",
+    "edit": "Edit",
+    "loading": "Loading...",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "nav": {
+    "brand": "Preloved",
+    "menu": "Menu",
+    "shop": "Shop",
+    "sellers": "Sellers",
+    "sell": "Sell",
+    "account": "Account",
+    "cart": "Cart",
+    "cartWithCount": "Cart ({count})",
+    "home": "Home",
+    "store": "Store"
+  },
+  "home": {
+    "marketplaceLabel": "Indonesian Marketplace",
+    "title": "Quality Preloved Kids Items",
+    "subtitle": "Buy and sell gently used children's clothing, toys, and baby gear at friendly prices. Save money, reduce waste, and shop with confidence.",
+    "shopNow": "Shop Now",
+    "viewAllProducts": "View All Products",
+    "categoryGridTitle": "Popular Categories",
+    "categoryGridSubtitle": "Find preloved items for your little ones",
+    "heroImageAlt": "Collection of preloved children's items"
+  },
+  "store": {
+    "title": "Store",
+    "metaDescription": "Browse all preloved kids products on Preloved.",
+    "allProducts": "All products",
+    "sortBy": "Sort by",
+    "latestArrivals": "Latest arrivals",
+    "priceLowHigh": "Price: Low to High",
+    "priceHighLow": "Price: High to Low",
+    "condition": "Condition",
+    "noProducts": "No products found",
+    "conditions": {
+      "new": "New",
+      "like_new": "Like New",
+      "good": "Good",
+      "fair": "Fair"
+    }
+  },
+  "product": {
+    "addToCart": "Add to cart",
+    "outOfStock": "Out of stock",
+    "selectVariant": "Select variant",
+    "selectOptions": "Select options",
+    "soldBy": "Sold by",
+    "description": "Description",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "productInformation": "Product Information",
+    "shippingReturns": "Shipping & Returns",
+    "condition": "Condition",
+    "ageRange": "Age range",
+    "material": "Material",
+    "countryOfOrigin": "Country of origin",
+    "type": "Type",
+    "weight": "Weight",
+    "dimensions": "Dimensions",
+    "shippingTitle": "Nationwide shipping",
+    "shippingDescription": "Orders are shipped via Biteship across Indonesia. Estimated delivery is 2–5 business days after the seller dispatches your item.",
+    "returnsTitle": "Easy returns",
+    "returnsDescription": "Request a return within 3 days of delivery if the item does not match the description. Our team will help you through the process."
+  },
+  "cart": {
+    "title": "Cart",
+    "summary": "Summary",
+    "goToCheckout": "Go to checkout",
+    "empty": "Your cart is empty",
+    "signInPrompt": "Sign in to continue",
+    "quantity": "Quantity"
+  },
+  "checkout": {
+    "backToCart": "Back to shopping cart",
+    "back": "Back",
+    "shippingAddress": "Shipping Address",
+    "billingAddress": "Billing address",
+    "shippingAddressSummary": "Shipping address",
+    "billingAddressSummary": "Billing address",
+    "continueToShipping": "Continue to shipping",
+    "continueToPayment": "Continue to payment",
+    "continueToReview": "Continue to review",
+    "payment": "Payment",
+    "review": "Review",
+    "placeOrder": "Place order",
+    "yourCart": "Your cart",
+    "shipping": {
+      "title": "Delivery",
+      "methodLabel": "Shipping method",
+      "methodDescription": "How would you like your order delivered?",
+      "pickupOrder": "Pick up your order",
+      "store": "Store",
+      "chooseStore": "Choose a store near you",
+      "method": "Method"
+    },
+    "address": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "address": "Address",
+      "company": "Company",
+      "postalCode": "Postal code",
+      "city": "City",
+      "country": "Country",
+      "province": "Province",
+      "stateProvince": "State / Province",
+      "email": "Email",
+      "phone": "Phone",
+      "contact": "Contact",
+      "streetAddress": "Street address",
+      "selectProvince": "Select province",
+      "selectCity": "Select city/regency",
+      "selectKecamatan": "Select district (kecamatan)",
+      "kecamatan": "District (kecamatan)",
+      "savedAddresses": "Hi {name}, do you want to use one of your saved addresses?",
+      "billingSameAsShipping": "Billing address same as shipping address",
+      "sameBillingDelivery": "Billing and delivery address are the same."
+    },
+    "phone": {
+      "label": "Phone",
+      "invalid": "Please enter a valid Indonesian phone number",
+      "required": "Phone number is required"
+    },
+    "paymentDetails": {
+      "title": "Payment method",
+      "details": "Payment details",
+      "giftCard": "Gift card",
+      "creditCard": "Credit card",
+      "midtrans": "Midtrans (GoPay, QRIS, bank transfer)",
+      "manual": "Manual payment",
+      "paypal": "PayPal",
+      "ideal": "iDeal",
+      "bancontact": "Bancontact",
+      "enterCardDetails": "Enter card details",
+      "enterCardDetailsButton": "Enter card details",
+      "anotherStep": "Another step will appear",
+      "selectPaymentMethod": "Select a payment method",
+      "midtransNotReady": "Midtrans is not ready. Please try again.",
+      "paymentFailed": "Payment failed. Please try again."
+    },
+    "reviewStep": {
+      "title": "Review order",
+      "legalText": "By clicking the Place Order button, you confirm that you have read, understand and accept our Terms of Use, Terms of Sale and Returns Policy and acknowledge that you have read Preloved's Privacy Policy."
+    },
+    "errors": {
+      "noShippingMethods": "No shipping methods are available for your region. Please contact support or try again later.",
+      "noPaymentMethods": "No payment methods are available. Please contact support or try again later.",
+      "noMethods": "Checkout is temporarily unavailable. Please try again later or contact support."
+    }
+  },
+  "order": {
+    "confirmation": "Order confirmed",
+    "thankYou": "Thank you for your order",
+    "orderDetails": "Order details",
+    "shipping": "Shipping",
+    "payment": "Payment",
+    "summary": "Summary",
+    "help": "Need help?"
+  },
+  "support": {
+    "contact": "Contact us",
+    "returns": "Returns policy"
+  },
+  "account": {
+    "title": "Account",
+    "orders": "Orders",
+    "addresses": "Addresses",
+    "profile": "Profile",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "register": "Register"
+  },
+  "footer": {
+    "collections": "Collections",
+    "copyright": "© {year} Preloved. All rights reserved."
+  }
+}

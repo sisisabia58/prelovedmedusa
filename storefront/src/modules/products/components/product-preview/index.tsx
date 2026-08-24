@@ -1,6 +1,7 @@
 import { Text } from "@modules/common/components/ui"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
+import { getLocale } from "next-intl/server"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ConditionBadge from "../condition-badge"
 import SellerLink from "../seller-link"
@@ -25,8 +26,11 @@ export default async function ProductPreview({
   //   return null
   // }
 
+  const locale = await getLocale()
+
   const { cheapestPrice } = getProductPrice({
     product,
+    locale,
   })
 
   const condition =

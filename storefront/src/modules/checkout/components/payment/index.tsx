@@ -1,6 +1,12 @@
 "use client"
 import { RadioGroup } from "@headlessui/react"
-import { isMidtrans, isStripeLike, paymentInfoMap } from "@lib/constants"
+import {
+  filterAvailablePaymentMethods,
+  getPaymentInfoMap,
+  isMidtrans,
+  isStripeLike,
+  sortPaymentMethods,
+} from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import ErrorMessage from "@modules/checkout/components/error-message"
@@ -16,8 +22,9 @@ import {
   clx,
 } from "@modules/common/components/ui"
 import { HttpTypes } from "@medusajs/types"
+import { useTranslations } from "next-intl"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
 const Payment = ({
   cart,
@@ -26,6 +33,21 @@ const Payment = ({
   cart: HttpTypes.StoreCart
   availablePaymentMethods: { id: string }[]
 }) => {
+  const t = useTranslations("checkout")
+  const tPayment = useTranslations("checkout.paymentDetails")
+  const tCommon = useTranslations("common")
+
+  const paymentInfoMap = useMemo(
+    () => getPaymentInfoMap((key) => tPayment(key)),
+    [tPayment]
+  )
+
+  const sortedPaymentMethods = useMemo(
+    () =>
+      sortPaymentMethods(filterAvailablePaymentMethods(availablePaymentMethods)),
+    [availablePaymentMethods]
+  )
+
   const activeSession = cart.payment_collection?.payment_sessions?.find(
     (paymentSession) => paymentSession.status === "pending"
   )
@@ -35,7 +57,10 @@ const Payment = ({
   const [cardBrand, setCardBrand] = useState<string | null>(null)
   const [cardComplete, setCardComplete] = useState(false)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(
-    activeSession?.provider_id ?? ""
+    activeSession?.provider_id ??
+      sortedPaymentMethods.find((m) => isMidtrans(m.id))?.id ??
+      sortedPaymentMethods[0]?.id ??
+      ""
   )
 
   const searchParams = useSearchParams()
@@ -124,7 +149,7 @@ const Payment = ({
             }
           )}
         >
-          Pembayaran
+          {t("payment")}
           {!isOpen && paymentReady && <CheckCircleSolid />}
         </Heading>
         {!isOpen && paymentReady && (
@@ -134,20 +159,20 @@ const Payment = ({
               className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
               data-testid="edit-payment-button"
             >
-              Edit
+              {tCommon("edit")}
             </button>
           </Text>
         )}
       </div>
       <div>
         <div className={isOpen ? "block" : "hidden"}>
-          {!paidByGiftcard && availablePaymentMethods?.length && (
+          {!paidByGiftcard && sortedPaymentMethods?.length > 0 && (
             <>
               <RadioGroup
                 value={selectedPaymentMethod}
                 onChange={(value: string) => setPaymentMethod(value)}
               >
-                {availablePaymentMethods.map((paymentMethod) => (
+                {sortedPaymentMethods.map((paymentMethod) => (
                   <div key={paymentMethod.id}>
                     {isStripeLike(paymentMethod.id) ? (
                       <StripeCardContainer
@@ -174,13 +199,13 @@ const Payment = ({
           {paidByGiftcard && (
             <div className="flex flex-col w-1/3">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Metode pembayaran
+                {tPayment("title")}
               </Text>
               <Text
                 className="txt-medium text-ui-fg-subtle"
                 data-testid="payment-method-summary"
               >
-                Gift card
+                {tPayment("giftCard")}
               </Text>
             </div>
           )}
@@ -202,8 +227,8 @@ const Payment = ({
             data-testid="submit-payment-button"
           >
             {!activeSession && isStripeLike(selectedPaymentMethod)
-              ? " Enter card details"
-              : "Lanjut ke tinjauan"}
+              ? tPayment("enterCardDetailsButton")
+              : t("continueToReview")}
           </Button>
         </div>
 
@@ -212,7 +237,7 @@ const Payment = ({
             <div className="flex items-start gap-x-1 w-full">
               <div className="flex flex-col w-1/3">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Metode pembayaran
+                  {tPayment("title")}
                 </Text>
                 <Text
                   className="txt-medium text-ui-fg-subtle"
@@ -224,7 +249,7 @@ const Payment = ({
               </div>
               <div className="flex flex-col w-1/3">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Detail pembayaran
+                  {tPayment("details")}
                 </Text>
                 <div
                   className="flex gap-2 txt-medium text-ui-fg-subtle items-center"
@@ -238,7 +263,7 @@ const Payment = ({
                   <Text>
                     {isStripeLike(selectedPaymentMethod) && cardBrand
                       ? cardBrand
-                      : "Another step will appear"}
+                      : tPayment("anotherStep")}
                   </Text>
                 </div>
               </div>
@@ -246,13 +271,13 @@ const Payment = ({
           ) : paidByGiftcard ? (
             <div className="flex flex-col w-1/3">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Metode pembayaran
+                {tPayment("title")}
               </Text>
               <Text
                 className="txt-medium text-ui-fg-subtle"
                 data-testid="payment-method-summary"
               >
-                Gift card
+                {tPayment("giftCard")}
               </Text>
             </div>
           ) : null}

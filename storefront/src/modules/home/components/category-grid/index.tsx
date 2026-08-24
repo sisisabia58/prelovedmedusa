@@ -1,20 +1,23 @@
 import { HttpTypes } from "@medusajs/types"
+import { getTranslations } from "next-intl/server"
+
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Heading, Text } from "@modules/common/components/ui"
 
 const CATEGORY_ICONS: Record<string, string> = {
-  "Pakaian Anak": "👕",
-  Mainan: "🧸",
-  "Buku Anak": "📚",
-  "Perlengkapan Bayi": "🍼",
-  "Sepatu & Aksesoris": "👟",
+  "pakaian-anak": "👕",
+  mainan: "🧸",
+  "buku-anak": "📚",
+  "perlengkapan-bayi": "🍼",
+  "sepatu-aksesoris": "👟",
 }
 
-export default function CategoryGrid({
+export default async function CategoryGrid({
   categories,
 }: {
   categories: HttpTypes.StoreProductCategory[]
 }) {
+  const t = await getTranslations("home")
   const topLevel = categories.filter((category) => !category.parent_category)
 
   if (!topLevel.length) {
@@ -25,11 +28,9 @@ export default function CategoryGrid({
     <section className="content-container py-16 small:py-20">
       <div className="flex flex-col gap-2 mb-10">
         <Heading level="h2" className="text-2xl font-normal">
-          Kategori Populer
+          {t("categoryGridTitle")}
         </Heading>
-        <Text className="text-ui-fg-subtle">
-          Temukan barang preloved sesuai kebutuhan si kecil
-        </Text>
+        <Text className="text-ui-fg-subtle">{t("categoryGridSubtitle")}</Text>
       </div>
 
       <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-5 gap-4">
@@ -44,7 +45,7 @@ export default function CategoryGrid({
                 role="img"
                 aria-hidden="true"
               >
-                {CATEGORY_ICONS[category.name] ?? "✨"}
+                {CATEGORY_ICONS[category.handle] ?? "✨"}
               </span>
               <Text className="text-sm font-medium text-ui-fg-base group-hover:text-ui-fg-base">
                 {category.name}

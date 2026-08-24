@@ -1,0 +1,184 @@
+{
+  "common": {
+    "language": "Bahasa",
+    "edit": "Edit",
+    "loading": "Memuat...",
+    "back": "Kembali",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "close": "Tutup"
+  },
+  "nav": {
+    "brand": "Preloved",
+    "menu": "Menu",
+    "shop": "Toko",
+    "sellers": "Penjual",
+    "sell": "Jual",
+    "account": "Akun",
+    "cart": "Keranjang",
+    "cartWithCount": "Keranjang ({count})",
+    "home": "Beranda",
+    "store": "Toko"
+  },
+  "home": {
+    "marketplaceLabel": "Marketplace Indonesia",
+    "title": "Barang Anak Preloved Berkualitas",
+    "subtitle": "Beli dan jual pakaian, mainan, dan perlengkapan bayi bekas dengan harga bersahabat. Hemat, ramah lingkungan, dan terpercaya.",
+    "shopNow": "Belanja Sekarang",
+    "viewAllProducts": "Lihat Semua Produk",
+    "categoryGridTitle": "Kategori Populer",
+    "categoryGridSubtitle": "Temukan barang preloved sesuai kebutuhan si kecil",
+    "heroImageAlt": "Koleksi barang anak preloved"
+  },
+  "store": {
+    "title": "Toko",
+    "metaDescription": "Jelajahi semua produk preloved untuk anak di Preloved.",
+    "allProducts": "Semua produk",
+    "sortBy": "Urutkan",
+    "latestArrivals": "Terbaru",
+    "priceLowHigh": "Harga: Rendah ke Tinggi",
+    "priceHighLow": "Harga: Tinggi ke Rendah",
+    "condition": "Kondisi",
+    "noProducts": "Tidak ada produk ditemukan",
+    "conditions": {
+      "new": "Baru",
+      "like_new": "Seperti Baru",
+      "good": "Baik",
+      "fair": "Cukup"
+    }
+  },
+  "product": {
+    "addToCart": "Tambah ke keranjang",
+    "outOfStock": "Stok habis",
+    "selectVariant": "Pilih varian",
+    "selectOptions": "Pilih Opsi",
+    "soldBy": "Dijual oleh",
+    "description": "Deskripsi",
+    "shipping": "Pengiriman",
+    "returns": "Pengembalian",
+    "productInformation": "Informasi Produk",
+    "shippingReturns": "Pengiriman & Pengembalian",
+    "condition": "Kondisi",
+    "ageRange": "Usia anak",
+    "material": "Material",
+    "countryOfOrigin": "Negara asal",
+    "type": "Tipe",
+    "weight": "Berat",
+    "dimensions": "Dimensi",
+    "shippingTitle": "Pengiriman ke seluruh Indonesia",
+    "shippingDescription": "Pesanan dikirim via Biteship ke seluruh Indonesia. Estimasi tiba 2–5 hari kerja setelah penjual mengirim barang.",
+    "returnsTitle": "Pengembalian mudah",
+    "returnsDescription": "Ajukan pengembalian dalam 3 hari setelah barang diterima jika kondisi tidak sesuai deskripsi. Tim kami akan membantu prosesnya."
+  },
+  "cart": {
+    "title": "Keranjang",
+    "summary": "Ringkasan",
+    "goToCheckout": "Lanjut ke checkout",
+    "empty": "Keranjang Anda kosong",
+    "signInPrompt": "Masuk untuk melanjutkan",
+    "quantity": "Jumlah"
+  },
+  "checkout": {
+    "backToCart": "Kembali ke keranjang",
+    "back": "Kembali",
+    "shippingAddress": "Alamat Pengiriman",
+    "billingAddress": "Alamat penagihan",
+    "shippingAddressSummary": "Alamat pengiriman",
+    "billingAddressSummary": "Alamat penagihan",
+    "continueToShipping": "Lanjut ke pengiriman",
+    "continueToPayment": "Lanjut ke pembayaran",
+    "continueToReview": "Lanjut ke tinjauan",
+    "payment": "Pembayaran",
+    "review": "Tinjauan",
+    "placeOrder": "Buat pesanan",
+    "yourCart": "Keranjang Anda",
+    "shipping": {
+      "title": "Pengiriman",
+      "methodLabel": "Metode pengiriman",
+      "methodDescription": "Bagaimana Anda ingin pesanan dikirim?",
+      "pickupOrder": "Ambil pesanan sendiri",
+      "store": "Toko",
+      "chooseStore": "Pilih toko terdekat",
+      "method": "Metode"
+    },
+    "address": {
+      "firstName": "Nama depan",
+      "lastName": "Nama belakang",
+      "address": "Alamat",
+      "company": "Perusahaan",
+      "postalCode": "Kode pos",
+      "city": "Kota/Kabupaten",
+      "country": "Negara",
+      "province": "Provinsi",
+      "stateProvince": "Provinsi",
+      "email": "Email",
+      "phone": "Telepon",
+      "contact": "Kontak",
+      "streetAddress": "Alamat jalan",
+      "selectProvince": "Pilih provinsi",
+      "selectCity": "Pilih kota/kabupaten",
+      "selectKecamatan": "Pilih kecamatan",
+      "kecamatan": "Kecamatan",
+      "savedAddresses": "Halo {name}, apakah Anda ingin menggunakan alamat tersimpan?",
+      "billingSameAsShipping": "Alamat penagihan sama dengan alamat pengiriman",
+      "sameBillingDelivery": "Alamat penagihan dan pengiriman sama."
+    },
+    "phone": {
+      "label": "Telepon",
+      "invalid": "Masukkan nomor telepon Indonesia yang valid",
+      "required": "Nomor telepon wajib diisi"
+    },
+    "paymentDetails": {
+      "title": "Metode pembayaran",
+      "details": "Detail pembayaran",
+      "giftCard": "Kartu hadiah",
+      "creditCard": "Kartu kredit",
+      "midtrans": "Midtrans (GoPay, QRIS, transfer bank)",
+      "manual": "Pembayaran manual",
+      "paypal": "PayPal",
+      "ideal": "iDeal",
+      "bancontact": "Bancontact",
+      "enterCardDetails": "Masukkan detail kartu:",
+      "enterCardDetailsButton": "Masukkan detail kartu",
+      "anotherStep": "Langkah selanjutnya akan muncul",
+      "selectPaymentMethod": "Pilih metode pembayaran",
+      "midtransNotReady": "Midtrans belum siap. Silakan coba lagi.",
+      "paymentFailed": "Pembayaran gagal. Silakan coba lagi."
+    },
+    "reviewStep": {
+      "title": "Tinjau pesanan",
+      "legalText": "Dengan mengklik tombol Buat Pesanan, Anda menyatakan telah membaca, memahami, dan menerima Syarat Penggunaan, Syarat Penjualan, dan Kebijakan Pengembalian kami serta mengakui telah membaca Kebijakan Privasi Preloved."
+    },
+    "errors": {
+      "noShippingMethods": "Tidak ada metode pengiriman yang tersedia untuk wilayah Anda. Silakan hubungi dukungan atau coba lagi nanti.",
+      "noPaymentMethods": "Tidak ada metode pembayaran yang tersedia. Silakan hubungi dukungan atau coba lagi nanti.",
+      "noMethods": "Checkout sementara tidak tersedia. Silakan coba lagi nanti atau hubungi dukungan."
+    }
+  },
+  "order": {
+    "confirmation": "Pesanan dikonfirmasi",
+    "thankYou": "Terima kasih atas pesanan Anda",
+    "orderDetails": "Detail pesanan",
+    "shipping": "Pengiriman",
+    "payment": "Pembayaran",
+    "summary": "Ringkasan",
+    "help": "Butuh bantuan?"
+  },
+  "support": {
+    "contact": "Hubungi kami",
+    "returns": "Kebijakan pengembalian"
+  },
+  "account": {
+    "title": "Akun",
+    "orders": "Pesanan",
+    "addresses": "Alamat",
+    "profile": "Profil",
+    "signIn": "Masuk",
+    "signOut": "Keluar",
+    "register": "Daftar"
+  },
+  "footer": {
+    "collections": "Koleksi",
+    "copyright": "© {year} Preloved. Hak cipta dilindungi."
+  }
+}

@@ -1,15 +1,27 @@
+"use client"
+
+import { useTranslations } from "next-intl"
+
 import { Text, clx } from "@modules/common/components/ui"
-import { getConditionLabel } from "@lib/util/condition"
 
 type ConditionBadgeProps = {
   condition: string
   className?: string
 }
 
+const CONDITION_VALUES = ["new", "like_new", "good", "fair"] as const
+
+type ConditionValue = (typeof CONDITION_VALUES)[number]
+
+const isConditionValue = (value: string): value is ConditionValue =>
+  CONDITION_VALUES.includes(value as ConditionValue)
+
 export default function ConditionBadge({
   condition,
   className,
 }: ConditionBadgeProps) {
+  const t = useTranslations("store.conditions")
+
   return (
     <Text
       className={clx(
@@ -17,7 +29,7 @@ export default function ConditionBadge({
         className
       )}
     >
-      {getConditionLabel(condition)}
+      {isConditionValue(condition) ? t(condition) : condition}
     </Text>
   )
 }

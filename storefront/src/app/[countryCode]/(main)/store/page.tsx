@@ -1,13 +1,18 @@
 import { Metadata } from "next"
+import { getTranslations } from "next-intl/server"
 
 import { parseConditionFilters } from "@lib/util/condition"
 import { parseOptionValueIds } from "@lib/util/product-option-filters"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import StoreTemplate from "@modules/store/templates"
 
-export const metadata: Metadata = {
-  title: "Store",
-  description: "Explore all of our products.",
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("store")
+
+  return {
+    title: t("title"),
+    description: t("metaDescription"),
+  }
 }
 
 type StorePageSearchParams = Record<string, string | string[] | undefined> & {
@@ -25,8 +30,8 @@ type Params = {
 }
 
 export default async function StorePage(props: Params) {
-  const params = await props.params;
-  const searchParams = await props.searchParams;
+  const params = await props.params
+  const searchParams = await props.searchParams
   const { sortBy, page } = searchParams
   const optionValueIds = parseOptionValueIds(searchParams)
   const conditions = parseConditionFilters(searchParams)

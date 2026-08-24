@@ -4,7 +4,63 @@ import Ideal from "@modules/common/icons/ideal"
 import PayPal from "@modules/common/icons/paypal"
 import React from "react"
 
-/* Map of payment provider_id to their title and icon. Add in any payment providers you want to use. */
+type PaymentTitleKey =
+  | "creditCard"
+  | "midtrans"
+  | "manual"
+  | "paypal"
+  | "ideal"
+  | "bancontact"
+
+const paymentProviderConfig: Record<
+  string,
+  { titleKey: PaymentTitleKey; icon: React.JSX.Element }
+> = {
+  pp_stripe_stripe: {
+    titleKey: "creditCard",
+    icon: <CreditCard />,
+  },
+  "pp_medusa-payments_default": {
+    titleKey: "creditCard",
+    icon: <CreditCard />,
+  },
+  "pp_stripe-ideal_stripe": {
+    titleKey: "ideal",
+    icon: <Ideal />,
+  },
+  "pp_stripe-bancontact_stripe": {
+    titleKey: "bancontact",
+    icon: <Bancontact />,
+  },
+  pp_paypal_paypal: {
+    titleKey: "paypal",
+    icon: <PayPal />,
+  },
+  pp_system_default: {
+    titleKey: "manual",
+    icon: <CreditCard />,
+  },
+  pp_midtrans_midtrans: {
+    titleKey: "midtrans",
+    icon: <CreditCard />,
+  },
+}
+
+export function getPaymentInfoMap(
+  t: (key: string) => string
+): Record<string, { title: string; icon: React.JSX.Element }> {
+  return Object.fromEntries(
+    Object.entries(paymentProviderConfig).map(([id, config]) => [
+      id,
+      {
+        title: t(config.titleKey),
+        icon: config.icon,
+      },
+    ])
+  )
+}
+
+/** Static fallback map for components without i18n context */
 export const paymentInfoMap: Record<
   string,
   { title: string; icon: React.JSX.Element }
@@ -37,10 +93,8 @@ export const paymentInfoMap: Record<
     title: "Midtrans",
     icon: <CreditCard />,
   },
-  // Add more payment providers here
 }
 
-// This only checks if it is native stripe or medusa payments for card payments, it ignores the other stripe-based providers
 export const isStripeLike = (providerId?: string) => {
   return (
     providerId?.startsWith("pp_stripe_") || providerId?.startsWith("pp_medusa-")
@@ -50,12 +104,40 @@ export const isStripeLike = (providerId?: string) => {
 export const isPaypal = (providerId?: string) => {
   return providerId?.startsWith("pp_paypal")
 }
+
 export const isManual = (providerId?: string) => {
   return providerId?.startsWith("pp_system_default")
 }
 
 export const isMidtrans = (providerId?: string) => {
   return providerId?.startsWith("pp_midtrans")
+}
+
+export function sortPaymentMethods<T extends { id: string }>(
+  methods: T[]
+): T[] {
+  return [...methods].sort((a, b) => {
+    const aMidtrans = isMidtrans(a.id) ? 0 : 1
+    const bMidtrans = isMidtrans(b.id) ? 0 : 1
+    return aMidtrans - bMidtrans
+  })
+}
+
+export function filterAvailablePaymentMethods<T extends { id: string }>(
+  methods: T[]
+): T[] {
+  return methods.filter((method) => {
+    if (isStripeLike(method.id)) {
+      const stripeKey =
+        process.env.NEXT_PUBLIC_STRIPE_KEY ||
+        process.env.NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY
+      return !!stripeKey
+    }
+    if (isMidtrans(method.id)) {
+      return !!process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY
+    }
+    return true
+  })
 }
 
 // Add currencies that don't need to be divided by 100

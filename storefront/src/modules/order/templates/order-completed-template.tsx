@@ -1,5 +1,6 @@
 import { Heading } from "@modules/common/components/ui"
 import { cookies as nextCookies } from "next/headers"
+import { getTranslations } from "next-intl/server"
 
 import CartTotals from "@modules/common/components/cart-totals"
 import Help from "@modules/order/components/help"
@@ -18,6 +19,7 @@ export default async function OrderCompletedTemplate({
   order,
 }: OrderCompletedTemplateProps) {
   const cookies = await nextCookies()
+  const t = await getTranslations("order")
 
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
 
@@ -33,12 +35,12 @@ export default async function OrderCompletedTemplate({
             level="h1"
             className="flex flex-col gap-y-3 text-ui-fg-base text-3xl mb-4"
           >
-            <span>Thank you!</span>
-            <span>Your order was placed successfully.</span>
+            <span>{t("thankYou")}</span>
+            <span>{t("orderPlacedSuccessfully")}</span>
           </Heading>
           <OrderDetails order={order} />
           <Heading level="h2" className="flex flex-row text-3xl-regular">
-            Summary
+            {t("summary")}
           </Heading>
           <Items order={order} />
           <CartTotals totals={order} />

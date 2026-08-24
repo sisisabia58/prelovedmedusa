@@ -1,11 +1,19 @@
+import {
+  getCityByName,
+  getProvinceByName,
+  INDONESIA_KECAMATAN,
+} from "@lib/data/indonesia-regions"
 import { HttpTypes } from "@medusajs/types"
 import { Container } from "@modules/common/components/ui"
 import Checkbox from "@modules/common/components/checkbox"
 import Input from "@modules/common/components/input"
 import { mapKeys } from "lodash"
+import { useTranslations } from "next-intl"
 import React, { useEffect, useMemo, useState } from "react"
 import AddressSelect from "../address-select"
 import CountrySelect from "../country-select"
+import IndonesiaAddressFields from "../indonesia-address-fields"
+import PhoneInput from "../phone-input"
 
 const ShippingAddress = ({
   customer,
@@ -18,10 +26,13 @@ const ShippingAddress = ({
   checked: boolean
   onChange: () => void
 }) => {
+  const t = useTranslations("checkout.address")
+
   const [formData, setFormData] = useState<Record<string, string>>({
     "shipping_address.first_name": cart?.shipping_address?.first_name || "",
     "shipping_address.last_name": cart?.shipping_address?.last_name || "",
     "shipping_address.address_1": cart?.shipping_address?.address_1 || "",
+    "shipping_address.address_2": cart?.shipping_address?.address_2 || "",
     "shipping_address.company": cart?.shipping_address?.company || "",
     "shipping_address.postal_code": cart?.shipping_address?.postal_code || "",
     "shipping_address.city": cart?.shipping_address?.city || "",
@@ -31,12 +42,18 @@ const ShippingAddress = ({
     email: cart?.email || "",
   })
 
+  const [provinceCode, setProvinceCode] = useState("")
+  const [cityCode, setCityCode] = useState("")
+  const [kecamatanCode, setKecamatanCode] = useState("")
+
+  const isIndonesia =
+    formData["shipping_address.country_code"]?.toLowerCase() === "id"
+
   const countriesInRegion = useMemo(
     () => cart?.region?.countries?.map((c) => c.iso_2),
     [cart?.region]
   )
 
-  // check if customer has saved addresses that are in the current region
   const addressesInRegion = useMemo(
     () =>
       customer?.addresses.filter(
@@ -44,6 +61,28 @@ const ShippingAddress = ({
       ),
     [customer?.addresses, countriesInRegion]
   )
+
+  const syncIndonesiaCodes = (address?: HttpTypes.StoreCartAddress) => {
+    if (!address || address.country_code?.toLowerCase() !== "id") {
+      setProvinceCode("")
+      setCityCode("")
+      setKecamatanCode("")
+      return
+    }
+
+    const province = getProvinceByName(address.province || "")
+    setProvinceCode(province?.code || "")
+
+    const city = getCityByName(address.city || "", province?.code)
+    setCityCode(city?.code || "")
+
+    const kecamatan = INDONESIA_KECAMATAN.find(
+      (k) =>
+        k.cityCode === city?.code &&
+        k.name.toLowerCase() === (address.address_2 || "").toLowerCase()
+    )
+    setKecamatanCode(kecamatan?.code || "")
+  }
 
   const setFormAddress = (
     address?: HttpTypes.StoreCartAddress,
@@ -55,6 +94,7 @@ const ShippingAddress = ({
         "shipping_address.first_name": address?.first_name || "",
         "shipping_address.last_name": address?.last_name || "",
         "shipping_address.address_1": address?.address_1 || "",
+        "shipping_address.address_2": address?.address_2 || "",
         "shipping_address.company": address?.company || "",
         "shipping_address.postal_code": address?.postal_code || "",
         "shipping_address.city": address?.city || "",
@@ -62,6 +102,7 @@ const ShippingAddress = ({
         "shipping_address.province": address?.province || "",
         "shipping_address.phone": address?.phone || "",
       }))
+      syncIndonesiaCodes(address)
     }
 
     if (email) {
@@ -73,7 +114,6 @@ const ShippingAddress = ({
   }
 
   useEffect(() => {
-    // Ensure cart is not null and has a shipping_address before setting form data
     if (cart && cart.shipping_address) {
       setFormAddress(cart?.shipping_address, cart?.email)
     }
@@ -81,17 +121,26 @@ const ShippingAddress = ({
     if (cart && !cart.email && customer?.email) {
       setFormAddress(undefined, customer.email)
     }
-  }, [cart]) // Add cart as a dependency
+  }, [cart])
 
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLInputElement | HTMLSelectElement
     >
   ) => {
-    setFormData({
+    const updated = {
       ...formData,
       [e.target.name]: e.target.value,
-    })
+    }
+    setFormData(updated)
+
+    if (e.target.name === "shipping_address.country_code") {
+      if (e.target.value.toLowerCase() !== "id") {
+        setProvinceCode("")
+        setCityCode("")
+        setKecamatanCode("")
+      }
+    }
   }
 
   return (
@@ -99,7 +148,7 @@ const ShippingAddress = ({
       {customer && (addressesInRegion?.length || 0) > 0 && (
         <Container className="mb-6 flex flex-col gap-y-4 p-5">
           <p className="text-small-regular">
-            {`Hi ${customer.first_name}, do you want to use one of your saved addresses?`}
+            {t("savedAddresses", { name: customer.first_name })}
           </p>
           <AddressSelect
             addresses={customer.addresses}
@@ -114,7 +163,7 @@ const ShippingAddress = ({
       )}
       <div className="grid grid-cols-2 gap-4">
         <Input
-          label="First name"
+          label={t("firstName")}
           name="shipping_address.first_name"
           autoComplete="given-name"
           value={formData["shipping_address.first_name"]}
@@ -123,7 +172,7 @@ const ShippingAddress = ({
           data-testid="shipping-first-name-input"
         />
         <Input
-          label="Last name"
+          label={t("lastName")}
           name="shipping_address.last_name"
           autoComplete="family-name"
           value={formData["shipping_address.last_name"]}
@@ -132,39 +181,12 @@ const ShippingAddress = ({
           data-testid="shipping-last-name-input"
         />
         <Input
-          label="Address"
-          name="shipping_address.address_1"
-          autoComplete="address-line1"
-          value={formData["shipping_address.address_1"]}
-          onChange={handleChange}
-          required
-          data-testid="shipping-address-input"
-        />
-        <Input
-          label="Company"
+          label={t("company")}
           name="shipping_address.company"
           value={formData["shipping_address.company"]}
           onChange={handleChange}
           autoComplete="organization"
           data-testid="shipping-company-input"
-        />
-        <Input
-          label="Postal code"
-          name="shipping_address.postal_code"
-          autoComplete="postal-code"
-          value={formData["shipping_address.postal_code"]}
-          onChange={handleChange}
-          required
-          data-testid="shipping-postal-code-input"
-        />
-        <Input
-          label="City"
-          name="shipping_address.city"
-          autoComplete="address-level2"
-          value={formData["shipping_address.city"]}
-          onChange={handleChange}
-          required
-          data-testid="shipping-city-input"
         />
         <CountrySelect
           name="shipping_address.country_code"
@@ -172,21 +194,66 @@ const ShippingAddress = ({
           region={cart?.region}
           value={formData["shipping_address.country_code"]}
           onChange={handleChange}
+          placeholder={t("country")}
           required
           data-testid="shipping-country-select"
         />
-        <Input
-          label="State / Province"
-          name="shipping_address.province"
-          autoComplete="address-level1"
-          value={formData["shipping_address.province"]}
-          onChange={handleChange}
-          data-testid="shipping-province-input"
-        />
+
+        {isIndonesia ? (
+          <IndonesiaAddressFields
+            prefix="shipping_address"
+            formData={formData}
+            onChange={handleChange}
+            provinceCode={provinceCode}
+            cityCode={cityCode}
+            kecamatanCode={kecamatanCode}
+            setProvinceCode={setProvinceCode}
+            setCityCode={setCityCode}
+            setKecamatanCode={setKecamatanCode}
+          />
+        ) : (
+          <>
+            <Input
+              label={t("address")}
+              name="shipping_address.address_1"
+              autoComplete="address-line1"
+              value={formData["shipping_address.address_1"]}
+              onChange={handleChange}
+              required
+              data-testid="shipping-address-input"
+            />
+            <Input
+              label={t("postalCode")}
+              name="shipping_address.postal_code"
+              autoComplete="postal-code"
+              value={formData["shipping_address.postal_code"]}
+              onChange={handleChange}
+              required
+              data-testid="shipping-postal-code-input"
+            />
+            <Input
+              label={t("city")}
+              name="shipping_address.city"
+              autoComplete="address-level2"
+              value={formData["shipping_address.city"]}
+              onChange={handleChange}
+              required
+              data-testid="shipping-city-input"
+            />
+            <Input
+              label={t("stateProvince")}
+              name="shipping_address.province"
+              autoComplete="address-level1"
+              value={formData["shipping_address.province"]}
+              onChange={handleChange}
+              data-testid="shipping-province-input"
+            />
+          </>
+        )}
       </div>
       <div className="my-8">
         <Checkbox
-          label="Billing address same as shipping address"
+          label={t("billingSameAsShipping")}
           name="same_as_billing"
           checked={checked}
           onChange={onChange}
@@ -195,7 +262,7 @@ const ShippingAddress = ({
       </div>
       <div className="grid grid-cols-2 gap-4 mb-4">
         <Input
-          label="Email"
+          label={t("email")}
           name="email"
           type="email"
           title="Enter a valid email address."
@@ -205,14 +272,24 @@ const ShippingAddress = ({
           required
           data-testid="shipping-email-input"
         />
-        <Input
-          label="Phone"
-          name="shipping_address.phone"
-          autoComplete="tel"
-          value={formData["shipping_address.phone"]}
-          onChange={handleChange}
-          data-testid="shipping-phone-input"
-        />
+        {isIndonesia ? (
+          <PhoneInput
+            name="shipping_address.phone"
+            value={formData["shipping_address.phone"]}
+            onChange={handleChange}
+            required
+            data-testid="shipping-phone-input"
+          />
+        ) : (
+          <Input
+            label={t("phone")}
+            name="shipping_address.phone"
+            autoComplete="tel"
+            value={formData["shipping_address.phone"]}
+            onChange={handleChange}
+            data-testid="shipping-phone-input"
+          />
+        )}
       </div>
     </>
   )
